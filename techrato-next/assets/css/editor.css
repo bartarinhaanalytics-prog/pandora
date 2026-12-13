@@ -1,0 +1,12 @@
+/* The editor canvas borrows the site's measure and rhythm so a writer sees
+   the real line length while they type. */
+.editor-styles-wrapper {
+	font-family: "Vazirmatn", system-ui, sans-serif;
+	font-size: 15px;
+	line-height: 1.95;
+	direction: rtl;
+}
+
+.editor-styles-wrapper .wp-block {
+	max-width: 820px;
+}
