@@ -6,6 +6,7 @@ const say = ( ok, m ) => { if ( ! ok ) bad++; console.log( `  ${ok ? 'ok  ' : 'F
 const PAGES = [
   [ 'next-index.html', 'فهرست' ],
   [ 'next-author.html', 'نویسنده' ],
+  [ 'next-single.html', 'مطلب' ],
 ];
 
 for ( const [ file, pageName ] of PAGES )

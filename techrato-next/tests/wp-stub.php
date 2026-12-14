@@ -116,7 +116,6 @@ function add_rewrite_rule() {} function flush_rewrite_rules() {}
 function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); }
 function wp_list_pluck( $a, $f ) { return array_map( function ( $x ) use ( $f ) { return $x[ $f ]; }, $a ); }
 function user_trailingslashit( $p ) { return rtrim( $p, '/' ) . '/'; }
-function get_post_meta( $id, $k, $single = false ) { return $single ? '' : array(); }
 function add_post_meta() {} function get_post_status() { return 'publish'; }
 function get_post( $id ) { return null; } function get_term_by() { return null; }
 class WP_Post {} class WP_Term {}
@@ -150,3 +149,37 @@ function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); }
 
 require get_template_directory() . '/inc/author-identity.php';
 require get_template_directory() . '/inc/schema.php';
+
+/* The editorial ledgers, so an article can be rendered and gated. */
+$POST_META = array(
+	1 => array(
+		'_tk_sources' => array(
+			array( 'title' => 'بیانیه رسمی سامسونگ', 'url' => 'https://samsung.com/newsroom',
+				'publisher' => 'Samsung Newsroom', 'observed_at' => '2026-12-09',
+				'archive_url' => 'https://web.archive.org/x', 'confidence' => 'confirmed' ),
+			array( 'title' => 'گزارش تأمین‌کننده', 'url' => 'https://supplychain.test/report',
+				'publisher' => 'Supply Chain Weekly', 'observed_at' => '2026-12-07', 'confidence' => 'claim' ),
+			array( 'title' => 'منبع داخلی تحریریه', 'restricted' => true ),
+		),
+		'_tk_corrections' => array(
+			array( 'kind' => 'typo', 'at' => '2026-12-10 09:00:00', 'internal' => 'غلط تایپی' ),
+			array( 'kind' => 'substantive', 'at' => '2026-12-11 12:00:00',
+				'note' => 'تاریخ عرضه از بهمن به اسفند اصلاح شد؛ خبر اولیه بر اساس منبعی بود که بعداً تغییر کرد.' ),
+		),
+	),
+);
+function get_post_meta( $id, $k, $single = false ) {
+	global $POST_META;
+	if ( isset( $POST_META[ $id ][ $k ] ) ) { return $POST_META[ $id ][ $k ]; }
+	return $single ? '' : array();
+}
+function update_post_meta() {} function delete_post_meta() {}
+function sanitize_text_field( $s ) { return trim( strip_tags( (string) $s ) ); }
+function sanitize_textarea_field( $s ) { return trim( strip_tags( (string) $s ) ); }
+function sanitize_key( $s ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $s ) ); }
+function the_content() { echo '<p>' . str_repeat( 'متن آزمایشی مطلب با چند جمله‌ی فارسی و یک نام لاتین مثل Galaxy S27 Ultra. ', 12 ) . '</p>'; }
+function wp_link_pages() {}
+function the_post_thumbnail( $size = '', $attr = array() ) {}
+
+require get_template_directory() . '/inc/sources.php';
+require get_template_directory() . '/inc/corrections.php';

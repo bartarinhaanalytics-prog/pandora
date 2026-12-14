@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TECHRATO_NEXT_VERSION', '1.2.0' );
+define( 'TECHRATO_NEXT_VERSION', '1.3.0' );
 define( 'TECHRATO_NEXT_DIR', get_template_directory() );
 define( 'TECHRATO_NEXT_URI', get_template_directory_uri() );
 
@@ -24,9 +24,12 @@ require TECHRATO_NEXT_DIR . '/inc/http-status.php';
 require TECHRATO_NEXT_DIR . '/inc/content-types.php';
 require TECHRATO_NEXT_DIR . '/inc/permalinks.php';
 require TECHRATO_NEXT_DIR . '/inc/author-identity.php';
+require TECHRATO_NEXT_DIR . '/inc/sources.php';
+require TECHRATO_NEXT_DIR . '/inc/corrections.php';
 require TECHRATO_NEXT_DIR . '/inc/schema.php';
 
 if ( is_admin() ) {
 	require TECHRATO_NEXT_DIR . '/inc/type-admin.php';
 	require TECHRATO_NEXT_DIR . '/inc/author-admin.php';
+	require TECHRATO_NEXT_DIR . '/inc/editorial-admin.php';
 }

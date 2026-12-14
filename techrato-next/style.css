@@ -3,7 +3,7 @@ Theme Name: تکراتو نکست
 Theme URI: https://techrato.com/
 Author: Techrato
 Description: قالب نسل بعدی تکراتو، ساخته‌شده بر اساس سند معماری TECHRATO 2.0. پایه‌ی توکن‌محور، راست‌چین واقعی، دسترس‌پذیر و بدون وابستگی به جاوااسکریپت برای خواندن محتوا.
-Version: 1.2.0
+Version: 1.3.0
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -585,3 +585,155 @@ time[datetime] { font-family: inherit; }
 }
 
 .tk-byline--org { font-weight: var(--tk-font-weight-medium); }
+
+/* -------------------------------------------------------------------------
+ * Article
+ * ---------------------------------------------------------------------- */
+
+.tk-article {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-md);
+}
+
+.tk-article__head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+	max-width: var(--tk-layout-container-sm);
+}
+
+.tk-article__title { font-size: var(--tk-font-size-3xl); }
+
+.tk-article__media {
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--tk-radius-xl);
+	background: var(--tk-color-skeleton);
+}
+
+.tk-article__media img {
+	width: 100%;
+	height: auto;
+}
+
+.tk-article__body {
+	max-width: var(--tk-layout-container-sm);
+	font-size: var(--tk-font-size-md);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-article__body > * + * { margin-top: var(--tk-space-sm); }
+
+.tk-article__body h2 {
+	margin-top: var(--tk-space-lg);
+	font-size: var(--tk-font-size-xl);
+}
+
+.tk-article__body h3 {
+	margin-top: var(--tk-space-md);
+	font-size: var(--tk-font-size-lg);
+}
+
+/* -------------------------------------------------------------------------
+ * Retraction, sources and corrections
+ * ---------------------------------------------------------------------- */
+
+.tk-retracted {
+	padding: var(--tk-space-sm) var(--tk-space-md);
+	border: 1px solid var(--tk-color-danger);
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-surface);
+	color: var(--tk-color-danger);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-retracted strong {
+	display: block;
+	margin-bottom: var(--tk-space-3xs);
+	font-size: var(--tk-font-size-sm);
+}
+
+.tk-retracted p { color: var(--tk-color-text); }
+
+.tk-sources,
+.tk-corrections {
+	max-width: var(--tk-layout-container-sm);
+	padding: var(--tk-space-md);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-surface);
+}
+
+.tk-sources__title,
+.tk-corrections__title {
+	margin-bottom: var(--tk-space-2xs);
+	font-size: var(--tk-font-size-md);
+}
+
+.tk-sources__list,
+.tk-corrections__list {
+	margin: 0;
+	padding-inline-start: var(--tk-space-sm);
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-snug);
+}
+
+.tk-source__title {
+	font-weight: var(--tk-font-weight-bold);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.tk-source__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--tk-space-3xs) var(--tk-space-2xs);
+	margin-top: 2px;
+	color: var(--tk-color-text-faint);
+	font-size: var(--tk-font-size-xs);
+}
+
+.tk-source__confidence {
+	padding: 1px var(--tk-space-3xs);
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-surface-sunken);
+	color: var(--tk-color-text-muted);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-source__confidence--confirmed {
+	background: var(--tk-color-brand-soft);
+	color: var(--tk-color-brand-strong);
+}
+
+.tk-source__confidence--claim {
+	background: var(--tk-color-surface-sunken);
+	color: var(--tk-color-warning);
+}
+
+.tk-correction__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--tk-space-2xs);
+	color: var(--tk-color-text-faint);
+}
+
+.tk-correction__kind {
+	color: var(--tk-color-text);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-correction--retraction .tk-correction__kind { color: var(--tk-color-danger); }
+
+.tk-correction__note {
+	margin-top: 2px;
+	color: var(--tk-color-text-muted);
+	line-height: var(--tk-font-leading-body);
+}
