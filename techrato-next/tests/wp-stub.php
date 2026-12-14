@@ -45,8 +45,18 @@ function bloginfo( $k ) { echo get_bloginfo( $k ); }
 function get_bloginfo( $k ) { return 'charset' === $k ? 'UTF-8' : 'تکراتو'; }
 function body_class() { echo 'class="archive"'; }
 function post_class( $c = '' ) { echo 'class="' . $c . '"'; }
-function wp_head() { echo '<style>' . techrato_next_token_css() . '</style>'
-	. '<link rel="stylesheet" href="style.css">'; }
+function wp_head() {
+	// The real wp_head fires actions; here the theme's own head output is
+	// called directly so the rendered page is the one a reader would get.
+	if ( function_exists( 'techrato_next_thin_profile_noindex' ) ) {
+		techrato_next_thin_profile_noindex();
+	}
+	echo '<style>' . techrato_next_token_css() . '</style>'
+		. '<link rel="stylesheet" href="style.css">';
+	if ( function_exists( 'techrato_next_schema_output' ) ) {
+		techrato_next_schema_output();
+	}
+}
 function wp_footer() { echo '<script src="assets-root/assets/js/main.js"></script>'; }
 function wp_body_open() {}
 function home_url( $p = '' ) { return '#'; }
@@ -113,3 +123,30 @@ class WP_Post {} class WP_Term {}
 
 require get_template_directory() . '/inc/content-types.php';
 require get_template_directory() . '/inc/permalinks.php';
+
+/* Author identity, so the author page can be rendered and gated. */
+$AUTHOR = (object) array( 'ID' => 7, 'display_name' => 'نیما رضایی',
+	'description' => 'دبیر سرویس موبایل تکراتو. هشت سال بررسی گوشی و دوربین.',
+	'user_url' => 'https://nima.example/', 'posts' => 42 );
+$AUTHOR_META = array(
+	'tk_role_title'     => 'دبیر سرویس موبایل',
+	'tk_expertise'      => 'موبایل، دوربین گوشی، هوش مصنوعی',
+	'tk_credentials'    => 'هشت سال بررسی سخت‌افزار موبایل و همکاری با تیم‌های آزمایش دوربین.',
+	'tk_identity_links' => "https://x.com/nima\nhttps://linkedin.test/in/nima",
+	'tk_corrections'    => 'اصلاح کوچک با زمان‌نگار، اصلاح معنایی با یادداشت عمومی، پس‌گرفتن با توضیح روشن.',
+);
+function get_userdata( $id ) { global $AUTHOR; return $AUTHOR; }
+function get_user_meta( $id, $k, $s = false ) { global $AUTHOR_META; return isset( $AUTHOR_META[ $k ] ) ? $AUTHOR_META[ $k ] : ''; }
+function get_the_author_meta( $f, $id = 0 ) { global $AUTHOR; return isset( $AUTHOR->$f ) ? $AUTHOR->$f : ''; }
+function get_author_posts_url( $id ) { return '#author'; }
+function get_avatar_url( $id, $a = array() ) { return 'assets-root/assets/images/placeholder.svg'; }
+function count_user_posts( $id, $t = 'post', $p = true ) { global $AUTHOR; return $AUTHOR->posts; }
+function get_post_field( $f, $id ) { return 7; }
+function esc_textarea( $s ) { return htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' ); }
+function number_format_i18n( $n ) { return $n; }
+function is_author() { return true; }
+function get_queried_object_id() { return 7; }
+function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); }
+
+require get_template_directory() . '/inc/author-identity.php';
+require get_template_directory() . '/inc/schema.php';

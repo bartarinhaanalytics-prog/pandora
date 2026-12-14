@@ -29,7 +29,7 @@ $tk_term = techrato_next_primary_term();
 		<p class="tk-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 22 ) ); ?></p>
 
 		<div class="tk-meta">
-			<span class="tk-meta__author"><?php the_author(); ?></span>
+			<?php techrato_next_the_byline(); ?>
 			<span class="tk-meta__dot" aria-hidden="true"></span>
 			<?php techrato_next_published(); ?>
 		</div>

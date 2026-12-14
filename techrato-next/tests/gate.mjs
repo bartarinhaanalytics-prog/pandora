@@ -3,10 +3,16 @@ const b = await chromium.launch();
 let bad = 0;
 const say = ( ok, m ) => { if ( ! ok ) bad++; console.log( `  ${ok ? 'ok  ' : 'FAIL'} ${m}` ); };
 
+const PAGES = [
+  [ 'next-index.html', 'فهرست' ],
+  [ 'next-author.html', 'نویسنده' ],
+];
+
+for ( const [ file, pageName ] of PAGES )
 for ( const w of [ 320, 390, 768, 1440 ] ) {
   const p = await b.newPage( { viewport: { width: w, height: 900 } } );
   const errs = []; p.on( 'pageerror', e => errs.push( String( e ) ) );
-  await p.goto( 'file:///home/user/pandora/techrato-next/tests/next-index.html' );
+  await p.goto( 'file:///home/user/pandora/techrato-next/tests/' + file );
   await p.waitForTimeout( 250 );
   const r = await p.evaluate( () => {
     const small = [];
@@ -27,7 +33,7 @@ for ( const w of [ 320, 390, 768, 1440 ] ) {
       out: [ ...new Set( out ) ].slice( 0, 6 ),
     };
   } );
-  console.log( `--- ${w}px` );
+  console.log( `--- ${pageName} @ ${w}px` );
   say( r.scroll <= r.client, `بدون اسکرول افقی (${r.scroll}/${r.client})` );
   say( r.small.length === 0, r.small.length ? 'متن زیر ۱۲px: ' + r.small.join( ', ' ) : 'هیچ متنی زیر ۱۲px نیست' );
   say( r.out.length === 0, r.out.length ? 'بیرون‌زدگی: ' + r.out.join( ', ' ) : 'هیچ عنصری بیرون نزده' );

@@ -68,8 +68,15 @@ Discovery فنی، پشتیبان و بازیابی آزمایش‌شده، اس
 > ```
 > دفتر ریدایرکت از همین حالا کار می‌کند، پس روشن و خاموش کردنش هیچ لینکی را نمی‌شکند.
 
-**۱-ب تا ۱-و · باقی‌مانده**
-هویت نویسنده و ProfilePage · Source Map · Correction Ledger · canonical و رجیستری Schema · بودجه عملکرد قالب مقاله.
+**۱-ب · هویت نویسنده — ✅ انجام شد**
+- رجیستری فیلدهای نویسنده در `inc/author-identity.php`: عنوان شغلی، حوزه‌های تخصص، سابقه، لینک‌های هویتی، سیاست اصلاحیه.
+- `techrato_next_byline()` — نام شخص زیر مطلب می‌آید؛ نام تحریریه فقط با تیک صریح جایش را می‌گیرد، همان‌طور که سند خواسته.
+- صفحه‌ی نویسنده (`author.php`) با تخصص‌ها، سابقه و سیاست اصلاحیه.
+- رجیستری Schema در `inc/schema.php` با گراف ProfilePage + Person + NewsMediaOrganization. اگر افزونه‌ی سئو فعال باشد قالب ساکت می‌ماند.
+- آستانه‌ی پروفایل کامل: پروفایل بدون مطلب، بدون بیو یا بدون تخصص `noindex,follow` می‌گیرد.
+
+**۱-ج تا ۱-و · باقی‌مانده**
+Source Map · Correction Ledger · canonical و Schema مقاله · بودجه عملکرد قالب مقاله.
 
 ### فاز ۲ — حساب کاربری
 **بزرگ‌ترین گره‌ی وابستگی.** فید شخصی، Follow، Save، اعلان، My Device و جامعه همگی به این وابسته‌اند.
@@ -98,7 +105,8 @@ Observability · Feature Flag و rollback · حقوقی و consent · بازنگ
 ```
 php -n tests/check-tokens.php        هر توکنی که استایل می‌خواند تعریف شده باشد
 php -n tests/test-content-types.php  رجیستری انواع، نشانی‌ها و دفتر ریدایرکت
-cd tests && php -n build-next.php && node gate.mjs
+php -n tests/test-author.php         هویت نویسنده، نام زیر مطلب، آستانه و Schema
+cd tests && php -n build-next.php && php -n build-author.php && node gate.mjs
                                      ۳۲۰/۳۹۰/۷۶۸/۱۴۴۰ بدون سرریز، فونت ≥ ۱۲، landmark، skip link
 ```
 

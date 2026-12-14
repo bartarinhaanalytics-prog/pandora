@@ -3,7 +3,7 @@ Theme Name: تکراتو نکست
 Theme URI: https://techrato.com/
 Author: Techrato
 Description: قالب نسل بعدی تکراتو، ساخته‌شده بر اساس سند معماری TECHRATO 2.0. پایه‌ی توکن‌محور، راست‌چین واقعی، دسترس‌پذیر و بدون وابستگی به جاوااسکریپت برای خواندن محتوا.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -489,3 +489,99 @@ time[datetime] { font-family: inherit; }
 	background: var(--tk-color-brand-soft);
 	color: var(--tk-color-brand-strong);
 }
+
+/* -------------------------------------------------------------------------
+ * Author identity
+ * ---------------------------------------------------------------------- */
+
+.tk-author {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr);
+	gap: var(--tk-space-sm);
+	align-items: start;
+	padding: var(--tk-space-md);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-xl);
+	background: var(--tk-color-surface);
+}
+
+@media (min-width: 560px) {
+	.tk-author {
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: var(--tk-space-md);
+	}
+}
+
+.tk-author__avatar {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: var(--tk-radius-lg);
+	object-fit: cover;
+	background: var(--tk-color-skeleton);
+}
+
+.tk-author__body {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+}
+
+.tk-author__name { font-size: var(--tk-font-size-2xl); }
+
+.tk-author__role {
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-sm);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-author__bio {
+	max-width: var(--tk-layout-container-sm);
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-author__expertise {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tk-space-3xs);
+	list-style: none;
+}
+
+.tk-author__expertise li {
+	padding: 2px var(--tk-space-2xs);
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-brand-soft);
+	color: var(--tk-color-brand-strong);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-author__panel {
+	padding: var(--tk-space-md);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-surface);
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-author__panel-title {
+	margin-bottom: var(--tk-space-2xs);
+	color: var(--tk-color-text);
+	font-size: var(--tk-font-size-md);
+}
+
+.tk-section-title { font-size: var(--tk-font-size-xl); }
+
+.tk-byline {
+	color: inherit;
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-byline--org { font-weight: var(--tk-font-weight-medium); }
