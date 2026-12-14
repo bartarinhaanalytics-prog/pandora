@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TECHRATO_NEXT_VERSION', '1.0.0' );
+define( 'TECHRATO_NEXT_VERSION', '1.1.0' );
 define( 'TECHRATO_NEXT_DIR', get_template_directory() );
 define( 'TECHRATO_NEXT_URI', get_template_directory_uri() );
 
@@ -21,3 +21,9 @@ require TECHRATO_NEXT_DIR . '/inc/setup.php';
 require TECHRATO_NEXT_DIR . '/inc/assets.php';
 require TECHRATO_NEXT_DIR . '/inc/template-tags.php';
 require TECHRATO_NEXT_DIR . '/inc/http-status.php';
+require TECHRATO_NEXT_DIR . '/inc/content-types.php';
+require TECHRATO_NEXT_DIR . '/inc/permalinks.php';
+
+if ( is_admin() ) {
+	require TECHRATO_NEXT_DIR . '/inc/type-admin.php';
+}

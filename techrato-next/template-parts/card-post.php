@@ -17,9 +17,12 @@ $tk_term = techrato_next_primary_term();
 	</a>
 
 	<div class="tk-card__body">
-		<?php if ( $tk_term ) : ?>
-			<a class="tk-eyebrow" href="<?php echo esc_url( get_category_link( $tk_term ) ); ?>"><?php echo esc_html( $tk_term->name ); ?></a>
-		<?php endif; ?>
+		<div class="tk-card__tags">
+			<?php if ( $tk_term ) : ?>
+				<a class="tk-eyebrow" href="<?php echo esc_url( get_category_link( $tk_term ) ); ?>"><?php echo esc_html( $tk_term->name ); ?></a>
+			<?php endif; ?>
+			<?php techrato_next_type_badge(); ?>
+		</div>
 
 		<h2 class="tk-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 

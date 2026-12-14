@@ -3,7 +3,7 @@ Theme Name: تکراتو نکست
 Theme URI: https://techrato.com/
 Author: Techrato
 Description: قالب نسل بعدی تکراتو، ساخته‌شده بر اساس سند معماری TECHRATO 2.0. پایه‌ی توکن‌محور، راست‌چین واقعی، دسترس‌پذیر و بدون وابستگی به جاوااسکریپت برای خواندن محتوا.
-Version: 1.0.0
+Version: 1.1.0
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -458,3 +458,34 @@ time[datetime] { font-family: inherit; }
 }
 
 :root[data-theme="dark"] .tk-thumb--empty { opacity: .16; }
+
+/* -------------------------------------------------------------------------
+ * Content type badge
+ * ---------------------------------------------------------------------- */
+
+.tk-card__tags {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--tk-space-2xs);
+}
+
+.tk-type {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px var(--tk-space-2xs);
+	border: 1px solid var(--tk-color-border-strong);
+	border-radius: var(--tk-radius-pill);
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+/* The three types a reader must not mistake for a plain report. */
+.tk-type--insight,
+.tk-type--fact-check,
+.tk-type--review {
+	border-color: transparent;
+	background: var(--tk-color-brand-soft);
+	color: var(--tk-color-brand-strong);
+}

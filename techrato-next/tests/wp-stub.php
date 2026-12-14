@@ -91,3 +91,25 @@ function date_i18n( $f ) { return date( $f ); }
 require get_template_directory() . '/inc/tokens.php';
 require get_template_directory() . '/inc/template-tags.php';
 define( 'TECHRATO_NEXT_URI', 'assets-root' );
+
+/* Content types, for the badge on a card. */
+$TYPES = array( 1 => 'insight', 2 => 'news', 3 => 'review', 4 => 'guide', 5 => 'fact-check', 6 => 'news' );
+function get_the_terms( $id, $tax ) {
+	global $TYPES;
+	return isset( $TYPES[ $id ] ) ? array( (object) array( 'slug' => $TYPES[ $id ] ) ) : array();
+}
+function apply_filters( $hook, $value ) { return $value; }
+function register_taxonomy() {} function term_exists() { return true; }
+function wp_insert_term() {} function get_option( $k, $d = false ) { return $d; }
+function update_option() {} function is_wp_error( $t ) { return false; }
+function add_rewrite_rule() {} function flush_rewrite_rules() {}
+function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); }
+function wp_list_pluck( $a, $f ) { return array_map( function ( $x ) use ( $f ) { return $x[ $f ]; }, $a ); }
+function user_trailingslashit( $p ) { return rtrim( $p, '/' ) . '/'; }
+function get_post_meta( $id, $k, $single = false ) { return $single ? '' : array(); }
+function add_post_meta() {} function get_post_status() { return 'publish'; }
+function get_post( $id ) { return null; } function get_term_by() { return null; }
+class WP_Post {} class WP_Term {}
+
+require get_template_directory() . '/inc/content-types.php';
+require get_template_directory() . '/inc/permalinks.php';

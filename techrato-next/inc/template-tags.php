@@ -116,3 +116,35 @@ function techrato_next_empty_state( $text = '' ) {
 		esc_html( $text )
 	);
 }
+
+/**
+ * The content type, as a badge.
+ *
+ * News is the newsroom's default and saying so on every card adds noise, so
+ * the badge appears only when a piece is something other than a plain report.
+ *
+ * @param int|null $post_id Post to label.
+ */
+function techrato_next_type_badge( $post_id = null ) {
+	if ( ! function_exists( 'techrato_next_post_type_key' ) ) {
+		return;
+	}
+
+	$key = techrato_next_post_type_key( $post_id );
+
+	if ( 'news' === $key ) {
+		return;
+	}
+
+	$type = techrato_next_type( $key );
+
+	if ( ! $type ) {
+		return;
+	}
+
+	printf(
+		'<span class="tk-type tk-type--%1$s">%2$s</span>',
+		esc_attr( $key ),
+		esc_html( $type['label'] )
+	);
+}
