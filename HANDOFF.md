@@ -42,7 +42,7 @@ cd techrato-next/plugin && zip -rq ../../techrato-next-preview.zip techrato-next
 
 | پوشه | چیست | نسخه | وضعیت |
 |---|---|---|---|
-| `techrato-next/` | **قالب جدید، پروژه‌ی اصلی** | ۱.۴.۱ | در حال ساخت |
+| `techrato-next/` | **قالب جدید، پروژه‌ی اصلی** | ۱.۵.۰ | در حال ساخت |
 | `techrato-new/` | قالب قبلی («تکراتو جدید») | ۲.۷.۰ | **کهنه** — نسخه‌ی واقعی روی سایت ۲.۴۳.۷ است |
 | `techrato/` | قالب اولیه، تم تیره | ۱.۴۷.۰ | بایگانی |
 | `techrato-webp/` | افزونه‌ی تبدیل به WebP | ۱.۱.۰ | تمام |
@@ -65,8 +65,8 @@ cd techrato-next/plugin && zip -rq ../../techrato-next-preview.zip techrato-next
 | **۱-الف** | سیستم ۱۲ نوع محتوا + نشانی نوع‌دار + دفتر ریدایرکت | ✅ |
 | **۱-ب** | هویت نویسنده + صفحه نویسنده + Schema | ✅ |
 | **۱-ج** | نقشه منابع + دفتر اصلاحیه + قالب مقاله | ✅ |
-| **۱-د** | canonical و Schema مقاله | ⬜ بعدی |
-| **۱-و** | بودجه عملکرد قالب مقاله | ⬜ |
+| **۱-د** | canonical و Schema مقاله | ✅ |
+| **۱-و** | بودجه عملکرد قالب مقاله | ⬜ بعدی |
 | **۲** | حساب کاربری — **بزرگ‌ترین گره وابستگی** | ⬜ |
 | **۳** | لایه شخصی: follow، save، فید، اعلان | ⬜ |
 | **۴** | ابزارها: محصول، مقایسه، My Device، Price Watch | ⬜ |
@@ -104,7 +104,8 @@ techrato-next/
     author-identity.php          فیلدهای نویسنده + byline
     sources.php                  نقشه منابع
     corrections.php              دفتر اصلاحیه
-    schema.php                   رجیستری Schema (ProfilePage/Person)
+    schema.php                   رجیستری Schema (ProfilePage/Person/Article)
+    canonical.php                یک قاعده‌ی canonical برای همه‌ی صفحه‌ها
     type-admin.php               انتخابگر نوع در ویرایشگر
     author-admin.php             فیلدهای پروفایل
     editorial-admin.php          باکس‌های منابع و اصلاحیه
@@ -137,6 +138,7 @@ php -n tests/test-content-types.php  # ۱۸ آزمون: انواع، نشانی�
 php -n tests/test-author.php         # ۲۷ آزمون: هویت نویسنده، byline، آستانه، Schema
 php -n tests/test-editorial.php      # ۲۸ آزمون: منابع و اصلاحیه
 php -n tests/test-preview.php        # ۳۱ آزمون: مسیردهی /next
+php -n tests/test-schema.php         # ۲۶ آزمون: گراف مقاله و canonical
 
 cd tests
 php -n build-next.php && php -n build-author.php && php -n build-single.php
@@ -178,4 +180,4 @@ node gate.mjs    # سه صفحه × چهار عرض: سرریز افقی، فو�
 ## ۷. قدم بعدی
 
 ۱. **نصب روی سرور** (بالا توضیح داده شد) و دیدن `/next`.
-۲. بعد از آن **فاز ۱-د**: canonical و Schema مقاله. گراف `NewsArticle`/`Article` بر اساس نوع محتوا، با `author` از `techrato_next_byline()` و `citation` از نقشه منابع. رجیستری Schema از قبل در `inc/schema.php` آماده است؛ فقط یک builder تازه و وصل کردنش به `techrato_next_schema_graph()` لازم است.
+۲. بعد از آن **فاز ۱-و**: بودجه عملکرد قالب مقاله — CSS بحرانی ≤ ۲۵KB و جاوااسکریپت اولیه ≤ ۱۵۰KB (هر دو gzip)، تصویر hero فقط وقتی preload شود که واقعاً LCP است، و width/height روی همه‌ی تصاویر. اندازه‌گیری لازم دارد، نه حدس.

@@ -51,6 +51,9 @@ function wp_head() {
 	if ( function_exists( 'techrato_next_thin_profile_noindex' ) ) {
 		techrato_next_thin_profile_noindex();
 	}
+	if ( function_exists( 'techrato_next_canonical_output' ) ) {
+		techrato_next_canonical_output();
+	}
 	echo '<style>' . techrato_next_token_css() . '</style>'
 		. '<link rel="stylesheet" href="style.css">';
 	if ( function_exists( 'techrato_next_schema_output' ) ) {
@@ -63,9 +66,9 @@ function home_url( $p = '' ) { return '#'; }
 function get_search_form() { include get_template_directory() . '/searchform.php'; }
 function wp_unique_id( $p = '' ) { static $n = 0; return $p . ( ++$n ); }
 function get_search_query() { return ''; }
-function is_home() { return true; } function is_front_page() { return false; }
+function is_home() { return 'list' === ( $GLOBALS['TK_CTX'] ?? 'list' ); } 
 function is_search() { return false; } function is_archive() { return false; }
-function is_singular() { return false; } function is_user_logged_in() { return false; }
+function is_singular( $t = '' ) { return 'single' === ( $GLOBALS['TK_CTX'] ?? 'list' ); } function is_user_logged_in() { return false; }
 function single_post_title() { echo 'آخرین مطالب'; }
 function the_archive_title() { echo 'آرشیو'; }
 function have_posts() { global $POSTS, $CUR; return $CUR + 1 < count( $POSTS ); }
@@ -98,8 +101,8 @@ function get_template_part( $slug, $name = null ) {
 }
 function date_i18n( $f ) { return date( $f ); }
 
-require get_template_directory() . '/inc/tokens.php';
-require get_template_directory() . '/inc/template-tags.php';
+require_once get_template_directory() . '/inc/tokens.php';
+require_once get_template_directory() . '/inc/template-tags.php';
 define( 'TECHRATO_NEXT_URI', 'assets-root' );
 
 /* Content types, for the badge on a card. */
@@ -120,8 +123,8 @@ function add_post_meta() {} function get_post_status() { return 'publish'; }
 function get_post( $id ) { return null; } function get_term_by() { return null; }
 class WP_Post {} class WP_Term {}
 
-require get_template_directory() . '/inc/content-types.php';
-require get_template_directory() . '/inc/permalinks.php';
+require_once get_template_directory() . '/inc/content-types.php';
+require_once get_template_directory() . '/inc/permalinks.php';
 
 /* Author identity, so the author page can be rendered and gated. */
 $AUTHOR = (object) array( 'ID' => 7, 'display_name' => 'نیما رضایی',
@@ -143,12 +146,12 @@ function count_user_posts( $id, $t = 'post', $p = true ) { global $AUTHOR; retur
 function get_post_field( $f, $id ) { return 7; }
 function esc_textarea( $s ) { return htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' ); }
 function number_format_i18n( $n ) { return $n; }
-function is_author() { return true; }
-function get_queried_object_id() { return 7; }
+function is_author() { return 'author' === ( $GLOBALS['TK_CTX'] ?? 'list' ); }
+function get_queried_object_id() { return 'single' === ( $GLOBALS['TK_CTX'] ?? 'list' ) ? 1 : 7; }
 function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); }
 
-require get_template_directory() . '/inc/author-identity.php';
-require get_template_directory() . '/inc/schema.php';
+require_once get_template_directory() . '/inc/author-identity.php';
+require_once get_template_directory() . '/inc/schema.php';
 
 /* The editorial ledgers, so an article can be rendered and gated. */
 $POST_META = array(
@@ -181,5 +184,27 @@ function the_content() { echo '<p>' . str_repeat( 'متن آزمایشی مطل�
 function wp_link_pages() {}
 function the_post_thumbnail( $size = '', $attr = array() ) {}
 
-require get_template_directory() . '/inc/sources.php';
-require get_template_directory() . '/inc/corrections.php';
+require_once get_template_directory() . '/inc/sources.php';
+require_once get_template_directory() . '/inc/corrections.php';
+
+/* Article schema and canonical, so the rendered page carries them. */
+if ( ! defined( 'DATE_W3C' ) ) { define( 'DATE_W3C', 'Y-m-d\TH:i:sP' ); }
+function get_post_modified_time( $f, $g = false, $id = 0 ) { return date( DATE_W3C, time() - 3600 ); }
+function get_post_thumbnail_id( $id ) { return 0; }
+function wp_get_attachment_image_src( $id, $size ) { return false; }
+function wp_strip_all_tags( $s ) { return strip_tags( (string) $s ); }
+function get_the_title( $id = 0 ) { return cur()->title; }
+function is_front_page() { return false; }
+function is_post_type_archive() { return false; }
+function is_404() { return false; }
+function get_term_link( $t ) { return '#'; }
+function trailingslashit( $s ) { return rtrim( (string) $s, '/' ) . '/'; }
+function remove_action() {}
+function get_query_var( $v ) { return 'paged' === $v ? 1 : ''; }
+function is_tag() { return false; } function is_tax() { return false; }
+function get_queried_object() { return null; }
+function is_category() { return false; }
+function get_permalink( $p = 0 ) { return 'https://example.test/post/' . ( is_object( $p ) ? $p->ID : (int) $p ) . '/'; }
+
+require_once get_template_directory() . '/inc/schema.php';
+require_once get_template_directory() . '/inc/canonical.php';

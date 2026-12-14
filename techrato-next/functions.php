@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TECHRATO_NEXT_VERSION', '1.4.1' );
+define( 'TECHRATO_NEXT_VERSION', '1.5.0' );
 define( 'TECHRATO_NEXT_DIR', get_template_directory() );
 define( 'TECHRATO_NEXT_URI', get_template_directory_uri() );
 
@@ -27,6 +27,7 @@ require TECHRATO_NEXT_DIR . '/inc/author-identity.php';
 require TECHRATO_NEXT_DIR . '/inc/sources.php';
 require TECHRATO_NEXT_DIR . '/inc/corrections.php';
 require TECHRATO_NEXT_DIR . '/inc/schema.php';
+require TECHRATO_NEXT_DIR . '/inc/canonical.php';
 
 if ( is_admin() ) {
 	require TECHRATO_NEXT_DIR . '/inc/type-admin.php';

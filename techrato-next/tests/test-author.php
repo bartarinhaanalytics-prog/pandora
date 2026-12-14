@@ -109,9 +109,16 @@ check( 'وب‌سایت شخصی هم در sameAs هست', in_array( 'https://ni
 check( 'بدون تکرار در sameAs', count( $p['sameAs'] ) === count( array_unique( $p['sameAs'] ) ) );
 
 $graph = techrato_next_schema_author_page();
-check( 'گراف صفحه نویسنده ساخته شد', is_array( $graph ) && 3 === count( $graph ) );
+check( 'گراف صفحه نویسنده ساخته شد', is_array( $graph ) && 4 === count( $graph ), count( $graph ) . ' گره' );
 check( 'ProfilePage به Person وصل است',
 	$graph[0]['mainEntity']['@id'] === $graph[1]['@id'] );
+
+// Every @id a node points at must be a node that exists in the same graph.
+$ids = array();
+foreach ( $graph as $node ) { $ids[] = $node['@id']; }
+$refs = array( $graph[0]['mainEntity']['@id'], $graph[0]['isPartOf']['@id'] );
+check( 'هیچ ارجاعی به گره تعریف‌نشده نیست',
+	array() === array_diff( $refs, $ids ), implode( ' | ', array_diff( $refs, $ids ) ) );
 
 ob_start(); techrato_next_schema_output(); $out = ob_get_clean();
 check( 'JSON-LD چاپ شد', str_contains( $out, 'application/ld+json' ) && str_contains( $out, 'ProfilePage' ) );

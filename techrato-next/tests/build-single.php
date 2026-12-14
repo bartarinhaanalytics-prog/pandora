@@ -1,4 +1,5 @@
 <?php
+$GLOBALS['TK_CTX'] = 'single';
 require __DIR__ . '/wp-stub.php';
 $GLOBALS['CUR'] = -1;
 ob_start();

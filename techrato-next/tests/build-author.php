@@ -1,4 +1,5 @@
 <?php
+$GLOBALS['TK_CTX'] = 'author';
 require __DIR__ . '/wp-stub.php';
 ob_start();
 include get_template_directory() . '/author.php';
