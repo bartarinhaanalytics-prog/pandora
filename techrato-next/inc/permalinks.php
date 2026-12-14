@@ -28,6 +28,12 @@ const TECHRATO_NEXT_OLD_PATH_KEY = '_tk_old_path';
  * @return bool
  */
 function techrato_next_type_urls_enabled() {
+	// The preview already owns the shape of the address; adding a second
+	// prefix on top of /next would only confuse both.
+	if ( defined( 'TK_NEXT_PREVIEWING' ) ) {
+		return false;
+	}
+
 	return (bool) apply_filters( 'techrato_next_type_urls', false );
 }
 
@@ -263,6 +269,16 @@ add_action( 'template_redirect', 'techrato_next_redirect_old_path', 5 );
  * well-known way to make a site slow, so it happens when the rules change.
  */
 function techrato_next_maybe_flush_rules() {
+	/*
+	 * Never while previewing at /next. Flushing rewrites every rule on the
+	 * site from whatever is registered in this request — and in a preview the
+	 * live theme is not loaded, so its own rules would simply vanish and take
+	 * the real site's addresses with them.
+	 */
+	if ( defined( 'TK_NEXT_PREVIEWING' ) ) {
+		return;
+	}
+
 	$state = techrato_next_type_urls_enabled() ? '1' : '0';
 	$state .= ':' . md5( implode( '|', wp_list_pluck( techrato_next_content_types(), 'prefix' ) ) );
 
