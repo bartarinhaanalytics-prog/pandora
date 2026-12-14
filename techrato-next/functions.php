@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TECHRATO_NEXT_VERSION', '1.4.0' );
+define( 'TECHRATO_NEXT_VERSION', '1.4.1' );
 define( 'TECHRATO_NEXT_DIR', get_template_directory() );
 define( 'TECHRATO_NEXT_URI', get_template_directory_uri() );
 

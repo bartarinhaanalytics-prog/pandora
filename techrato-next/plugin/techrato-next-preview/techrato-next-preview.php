@@ -1,16 +1,21 @@
 <?php
 /**
- * Plugin Name: Techrato Next — preview at /next
- * Description: Serves the techrato-next theme under techrato.com/next while the rest of the site keeps the live theme. One WordPress, one database, two themes.
+ * Plugin Name: تکراتو نکست — پیش‌نمایش روی /next
+ * Description: قالب techrato-next را فقط زیر نشانی /next سرو می‌کند؛ بقیه‌ی سایت با قالب فعلی می‌ماند. یک وردپرس، یک دیتابیس، دو قالب.
  * Version: 1.0.0
+ * Author: Techrato
+ * Text Domain: techrato-next
  *
  * WordPress has exactly one active theme, so a second one cannot simply be
  * switched on. This swaps the theme for requests that begin with /next and
  * leaves every other request completely alone.
  *
- * Install: copy this file to wp-content/mu-plugins/. Files there load on every
- * request without being activated, which is what this needs — the swap has to
- * happen before WordPress decides which theme to load.
+ * Install it like any plugin: Plugins → Add New → Upload. It works just as
+ * well dropped into wp-content/mu-plugins/ as a single file, for anyone who
+ * would rather it could not be switched off by accident.
+ *
+ * Either way it is in place in time: WordPress loads plugins before it reads
+ * which theme to use, which is the moment this has to act.
  *
  * @package techrato-next
  */

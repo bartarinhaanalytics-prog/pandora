@@ -21,7 +21,7 @@ function add_filter() {} function add_action() {}
 // it starts changing the request.
 function is_admin() { return true; }
 
-require __DIR__ . '/../mu-plugins/techrato-next-preview.php';
+require __DIR__ . '/../plugin/techrato-next-preview/techrato-next-preview.php';
 
 echo "\nکدام درخواست‌ها مال پیش‌نمایش است\n";
 foreach ( array( '/next', '/next/', '/next/some-post/', '/next/author/nima/', '/next/?s=x' ) as $uri ) {
