@@ -60,7 +60,7 @@ function techrato_next_tokens() {
 		 * allowed to render text smaller than that, at any breakpoint.
 		 */
 		'font' => array(
-			'family'      => '"Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif',
+			'family'      => '"Vazirmatn", Tahoma, system-ui, -apple-system, "Segoe UI", sans-serif',
 			'family-mono' => 'ui-monospace, SFMono-Regular, Menlo, monospace',
 
 			'size-xs'     => '12px',

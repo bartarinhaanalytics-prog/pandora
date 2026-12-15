@@ -39,5 +39,32 @@ if ( $darkOnly ) {
 	echo "ok   حالت تاریک فقط مقدار عوض می‌کند، توکن تازه نمی‌سازد\n";
 }
 
+/*
+ * Every url() in every stylesheet must point at a file that is really there.
+ *
+ * A wrong font or image path shows up nowhere in the markup and breaks no
+ * test that reads the HTML - the page simply renders in the fallback
+ * typeface, which is easy to mistake for the font not having loaded yet.
+ */
+$brokenUrls = array();
+foreach ( array( '/style.css', '/assets/css/editor.css' ) as $rel ) {
+	$css  = file_get_contents( $dir . $rel );
+	$base = dirname( $dir . $rel );
+	preg_match_all( '/url\(\s*["\']?([^"\')]+)["\']?\s*\)/', $css, $m );
+	foreach ( $m[1] as $url ) {
+		// Only local paths can be checked from here.
+		if ( preg_match( '#^(https?:|data:|//)#', $url ) ) { continue; }
+		if ( ! file_exists( $base . '/' . $url ) ) {
+			$brokenUrls[] = ltrim( $rel, '/' ) . ' → ' . $url;
+		}
+	}
+}
+if ( $brokenUrls ) {
+	echo "FAIL — فایلی که استایل صدا می‌زند وجود ندارد:\n";
+	foreach ( $brokenUrls as $b ) { echo "  $b\n"; }
+} else {
+	echo "ok   هر فایلی که استایل صدا می‌زند، سر جایش هست\n";
+}
+
 echo "\nتوکن‌های تعریف‌شده ولی هنوز به کار نرفته (طبیعی در نسخه ۱):\n  " . count( $unused ) . " مورد\n";
-exit( $missing || $darkOnly ? 1 : 0 );
+exit( $missing || $darkOnly || $brokenUrls ? 1 : 0 );

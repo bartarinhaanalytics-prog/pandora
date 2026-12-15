@@ -1,7 +1,18 @@
 /* The editor canvas borrows the site's measure and rhythm so a writer sees
    the real line length while they type. */
+
+/* The editor runs in its own iframe, so the front-end @font-face does not
+   reach it. Declared again here, with the path relative to this file. */
+@font-face {
+	font-family: "Vazirmatn";
+	src: url("../fonts/vazirmatn.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
 .editor-styles-wrapper {
-	font-family: "Vazirmatn", system-ui, sans-serif;
+	font-family: "Vazirmatn", Tahoma, system-ui, sans-serif;
 	font-size: 15px;
 	line-height: 1.95;
 	direction: rtl;

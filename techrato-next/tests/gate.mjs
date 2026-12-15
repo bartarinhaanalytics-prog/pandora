@@ -44,6 +44,26 @@ for ( const w of [ 320, 390, 768, 1440 ] ) {
   await p.close();
 }
 
+// The brand typeface really arrives, and nothing silently 404s.
+{
+  const p = await b.newPage( { viewport: { width: 1440, height: 900 } } );
+  const lost = [];
+  p.on( 'requestfailed', r => lost.push( r.url().split( '/' ).pop() + ' :: ' + r.failure().errorText ) );
+  await p.goto( 'file:///home/user/pandora/techrato-next/tests/next-front.html' );
+  await p.evaluate( () => document.fonts.ready );
+  console.log( '--- فونت' );
+  const f = await p.evaluate( () => ( {
+    // Each weight the design asks for must come from the variable file.
+    ok: [ 400, 500, 700, 800 ].every( w => document.fonts.check( w + ' 16px Vazirmatn' ) ),
+    status: [ ...document.fonts ].map( x => x.family + ':' + x.status ).join( ', ' ),
+    stack: getComputedStyle( document.body ).fontFamily,
+  } ) );
+  say( f.ok, `وزیرمتن در هر چهار وزن بارگذاری شد (${f.status})` );
+  say( /^Vazirmatn/.test( f.stack ), 'اولین فونت در صف، وزیرمتن است' );
+  say( ! lost.length, lost.length ? 'فایل بارگذاری نشد: ' + lost.join( ' | ' ) : 'هیچ فایلی گم نشده' );
+  await p.close();
+}
+
 // Landmarks, skip link and focus — the keyboard gate.
 {
   const p = await b.newPage( { viewport: { width: 1440, height: 900 } } );

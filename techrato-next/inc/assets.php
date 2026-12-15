@@ -53,6 +53,27 @@ function techrato_next_assets() {
 add_action( 'wp_enqueue_scripts', 'techrato_next_assets' );
 
 /**
+ * Start the font download without waiting for the stylesheet to be parsed.
+ *
+ * A @font-face is only discovered after the stylesheet has arrived and been
+ * read, and the download only starts once something on the page actually
+ * needs that face. On a slow connection that is two round trips of fallback
+ * text before the real typeface appears. The preload runs the two requests
+ * side by side instead.
+ *
+ * crossorigin is required even for a font on our own domain: fonts are
+ * fetched in CORS mode, and without the attribute the preloaded file does
+ * not match the later request and is downloaded a second time.
+ */
+function techrato_next_preload_font() {
+	printf(
+		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+		esc_url( TECHRATO_NEXT_URI . '/assets/fonts/vazirmatn.woff2' )
+	);
+}
+add_action( 'wp_head', 'techrato_next_preload_font', 1 );
+
+/**
  * Mark the theme's own script so optimisation plugins leave it alone.
  *
  * Deferring or delaying it until the first tap makes the menu, the search and

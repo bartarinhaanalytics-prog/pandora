@@ -3,7 +3,7 @@ Theme Name: تکراتو نکست
 Theme URI: https://techrato.com/
 Author: Techrato
 Description: قالب نسل بعدی تکراتو، ساخته‌شده بر اساس سند معماری TECHRATO 2.0. پایه‌ی توکن‌محور، راست‌چین واقعی، دسترس‌پذیر و بدون وابستگی به جاوااسکریپت برای خواندن محتوا.
-Version: 1.7.1
+Version: 1.8.0
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -11,6 +11,31 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: techrato-next
 Tags: news, rtl-language-support, translation-ready, accessibility-ready
 */
+
+/* -------------------------------------------------------------------------
+ * Vazirmatn, served from the theme.
+ *
+ * Self-hosted on purpose: Google Fonts is unreliable from Iran, and a font
+ * that sometimes fails to arrive is worse than no webfont at all - the page
+ * would silently fall back to a different typeface for part of the audience.
+ *
+ * One variable file instead of four static ones. The design asks for 400,
+ * 500, 700 and 800; as static files that is four requests and about 204KB,
+ * against 111KB in a single request here, with every weight in between
+ * available if the design ever needs one.
+ *
+ * swap, not block or optional: the fallback shows instantly and Vazirmatn
+ * replaces it when it lands. The reader never waits on the font to read, and
+ * unlike `optional` the brand typeface always arrives in the end.
+ * ---------------------------------------------------------------------- */
+
+@font-face {
+	font-family: "Vazirmatn";
+	src: url("assets/fonts/vazirmatn.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
 
 /* -------------------------------------------------------------------------
  * Every value here comes from inc/tokens.php as a --tk-* custom property.
