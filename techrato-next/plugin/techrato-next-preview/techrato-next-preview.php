@@ -2,7 +2,7 @@
 /**
  * Plugin Name: تکراتو نکست — پیش‌نمایش روی /next
  * Description: قالب techrato-next را فقط زیر نشانی /next سرو می‌کند؛ بقیه‌ی سایت با قالب فعلی می‌ماند. یک وردپرس، یک دیتابیس، دو قالب.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Techrato
  * Text Domain: techrato-next
  *
@@ -105,11 +105,92 @@ function tk_next_add_prefix( $url ) {
 	return $rebuilt;
 }
 
+/**
+ * Make the theme's own constants available to code loaded outside it.
+ *
+ * @return string The theme folder's path, or an empty string when it is gone.
+ */
+function tk_next_theme_dir() {
+	$dir = WP_CONTENT_DIR . '/themes/' . TK_NEXT_THEME;
+
+	if ( ! is_dir( $dir ) ) {
+		return '';
+	}
+
+	if ( ! defined( 'TECHRATO_NEXT_DIR' ) ) {
+		define( 'TECHRATO_NEXT_DIR', $dir );
+		define( 'TECHRATO_NEXT_URI', content_url( '/themes/' . TK_NEXT_THEME ) );
+	}
+
+	if ( ! defined( 'TECHRATO_NEXT_VERSION' ) ) {
+		$theme = wp_get_theme( TK_NEXT_THEME );
+		define( 'TECHRATO_NEXT_VERSION', $theme->exists() ? $theme->get( 'Version' ) : '0' );
+	}
+
+	return $dir;
+}
+
+/**
+ * Put the newsroom's own fields in the dashboard.
+ *
+ * The theme is installed but not active, so WordPress never loads its files in
+ * the admin — which left the content type, the source map, the correction
+ * ledger and the author profile with nowhere to be filled in. They are loaded
+ * here instead, without switching the dashboard over to the new theme.
+ *
+ * To leave the dashboard exactly as it was, add this to wp-config.php:
+ *
+ *     define( 'TK_NEXT_EDITORIAL_FIELDS', false );
+ */
+function tk_next_load_editorial_fields() {
+	$enabled = defined( 'TK_NEXT_EDITORIAL_FIELDS' ) ? (bool) TK_NEXT_EDITORIAL_FIELDS : true;
+
+	/**
+	 * Whether the theme's editorial fields appear in the dashboard.
+	 *
+	 * @param bool $enabled Current setting.
+	 */
+	if ( ! apply_filters( 'tk_next_editorial_fields', $enabled ) ) {
+		return;
+	}
+
+	// When the theme is the active one it loads these itself.
+	if ( get_template() === TK_NEXT_THEME ) {
+		return;
+	}
+
+	$dir = tk_next_theme_dir();
+
+	if ( ! $dir ) {
+		return;
+	}
+
+	foreach ( array(
+		'/inc/content-types.php',
+		'/inc/author-identity.php',
+		'/inc/sources.php',
+		'/inc/corrections.php',
+		'/inc/type-admin.php',
+		'/inc/author-admin.php',
+		'/inc/editorial-admin.php',
+	) as $file ) {
+		if ( is_readable( $dir . $file ) ) {
+			require_once $dir . $file;
+		}
+	}
+}
+
 /*
  * Everything below only runs for a preview request. On every other request
  * this file costs one string comparison and then does nothing at all.
  */
-if ( is_admin() || ! isset( $_SERVER['REQUEST_URI'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+if ( is_admin() ) {
+	// The dashboard keeps the live theme; only the fields come across.
+	add_action( 'init', 'tk_next_load_editorial_fields', 1 );
+	return;
+}
+
+if ( ! isset( $_SERVER['REQUEST_URI'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	return;
 }
 
@@ -119,7 +200,7 @@ if ( ! tk_next_is_preview( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) { // phpcs:
 
 // The theme has to actually be there; a missing folder would leave the site
 // with no templates at all.
-if ( ! is_dir( WP_CONTENT_DIR . '/themes/' . TK_NEXT_THEME ) ) {
+if ( ! tk_next_theme_dir() ) {
 	return;
 }
 
