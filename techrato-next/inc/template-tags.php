@@ -148,3 +148,22 @@ function techrato_next_type_badge( $post_id = null ) {
 		esc_html( $type['label'] )
 	);
 }
+
+/**
+ * Where "more posts" goes.
+ *
+ * The posts page when the site has one, the home page otherwise — never a
+ * category picked at random, which tells the reader the box was about that
+ * category when it was not.
+ *
+ * @return string
+ */
+function techrato_next_posts_url() {
+	$page = (int) get_option( 'page_for_posts' );
+
+	if ( $page && 'publish' === get_post_status( $page ) ) {
+		return (string) get_permalink( $page );
+	}
+
+	return home_url( '/' );
+}

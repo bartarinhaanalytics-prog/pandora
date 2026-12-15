@@ -72,8 +72,8 @@ function is_singular( $t = '' ) { return 'single' === ( $GLOBALS['TK_CTX'] ?? 'l
 function single_post_title() { echo 'آخرین مطالب'; }
 function the_archive_title() { echo 'آرشیو'; }
 function have_posts() { global $POSTS, $CUR; return $CUR + 1 < count( $POSTS ); }
-function the_post() { global $POSTS, $CUR; $CUR++; }
-function cur() { global $POSTS, $CUR; return $POSTS[ max( 0, $CUR ) ]; }
+function the_post() { global $POSTS, $CUR; $CUR++; $GLOBALS['CUR_POST'] = null; }
+function cur() { global $POSTS, $CUR; if ( ! empty( $GLOBALS['CUR_POST'] ) ) { return $GLOBALS['CUR_POST']; } return $POSTS[ max( 0, $CUR ) ]; }
 function get_the_ID() { return cur()->ID; }
 function the_title() { echo esc_html( cur()->title ); }
 function the_permalink() { echo '#'; }
@@ -119,7 +119,7 @@ function add_rewrite_rule() {} function flush_rewrite_rules() {}
 function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); }
 function wp_list_pluck( $a, $f ) { return array_map( function ( $x ) use ( $f ) { return $x[ $f ]; }, $a ); }
 function user_trailingslashit( $p ) { return rtrim( $p, '/' ) . '/'; }
-function add_post_meta() {} function get_post_status() { return 'publish'; }
+function add_post_meta() {} 
 function get_post( $id ) { return null; } function get_term_by() { return null; }
 class WP_Post {} class WP_Term {}
 
@@ -145,7 +145,6 @@ function get_avatar_url( $id, $a = array() ) { return 'assets-root/assets/images
 function count_user_posts( $id, $t = 'post', $p = true ) { global $AUTHOR; return $AUTHOR->posts; }
 function get_post_field( $f, $id ) { return 7; }
 function esc_textarea( $s ) { return htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' ); }
-function number_format_i18n( $n ) { return $n; }
 function is_author() { return 'author' === ( $GLOBALS['TK_CTX'] ?? 'list' ); }
 function get_queried_object_id() { return 'single' === ( $GLOBALS['TK_CTX'] ?? 'list' ) ? 1 : 7; }
 function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); }
@@ -208,3 +207,32 @@ function get_permalink( $p = 0 ) { return 'https://example.test/post/' . ( is_ob
 
 require_once get_template_directory() . '/inc/schema.php';
 require_once get_template_directory() . '/inc/canonical.php';
+
+/* Home and topic pages. */
+function setup_postdata( $p ) { $GLOBALS['post'] = $p; $GLOBALS['CUR_POST'] = $p; }
+function wp_reset_postdata() {}
+function get_bloginfo_description() { return ''; }
+function number_format_i18n( $n ) { return $n; }
+function get_categories( $a = array() ) {
+	global $SITE;
+    $out = array();
+    foreach ( $SITE['cats'] as $i => $t ) {
+        $t = clone $t; $t->count = 40 - $i * 7; $out[] = $t;
+    }
+    return $out;
+}
+function term_description( $t = null ) { return '<p>هر چیزی که درباره‌ی گوشی‌های تازه منتشر می‌شود، با بررسی و مقایسه.</p>'; }
+function single_term_title( $p = '', $echo = true ) { echo 'گوشی موبایل'; }
+function wp_kses_post( $s ) { return $s; }
+function get_post_status( $id ) { return 'publish'; }
+
+/** Enough of WP_Query for the home page's single query. */
+class WP_Query {
+	public $posts = array();
+	public function __construct( $args = array() ) {
+		global $POSTS;
+		$n = isset( $args['posts_per_page'] ) ? (int) $args['posts_per_page'] : 5;
+		$n = max( 0, min( count( $POSTS ), $n ) );
+		$this->posts = array_slice( $POSTS, 0, $n );
+	}
+}

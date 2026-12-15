@@ -7,6 +7,8 @@ const PAGES = [
   [ 'next-index.html', 'فهرست' ],
   [ 'next-author.html', 'نویسنده' ],
   [ 'next-single.html', 'مطلب' ],
+  [ 'next-front.html', 'صفحه اصلی' ],
+  [ 'next-topic.html', 'موضوع' ],
 ];
 
 for ( const [ file, pageName ] of PAGES )

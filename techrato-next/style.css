@@ -3,7 +3,7 @@ Theme Name: تکراتو نکست
 Theme URI: https://techrato.com/
 Author: Techrato
 Description: قالب نسل بعدی تکراتو، ساخته‌شده بر اساس سند معماری TECHRATO 2.0. پایه‌ی توکن‌محور، راست‌چین واقعی، دسترس‌پذیر و بدون وابستگی به جاوااسکریپت برای خواندن محتوا.
-Version: 1.5.0
+Version: 1.6.0
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -737,3 +737,146 @@ time[datetime] { font-family: inherit; }
 	color: var(--tk-color-text-muted);
 	line-height: var(--tk-font-leading-body);
 }
+
+/* -------------------------------------------------------------------------
+ * Home: lead story
+ * ---------------------------------------------------------------------- */
+
+.tk-hero {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--tk-space-sm);
+	padding: var(--tk-space-sm);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-xl);
+	background: var(--tk-color-surface);
+}
+
+@media (min-width: 860px) {
+	.tk-hero {
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: var(--tk-space-md);
+		padding: var(--tk-space-md);
+		align-items: center;
+	}
+}
+
+.tk-hero__media {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-skeleton);
+	aspect-ratio: 16 / 9;
+}
+
+.tk-hero__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.tk-hero__body {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+}
+
+.tk-hero__title {
+	font-size: var(--tk-font-size-2xl);
+	line-height: var(--tk-font-leading-tight);
+}
+
+.tk-hero__excerpt {
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-sm);
+	line-height: var(--tk-font-leading-body);
+}
+
+/* -------------------------------------------------------------------------
+ * Sections and the card grid
+ * ---------------------------------------------------------------------- */
+
+.tk-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-sm);
+}
+
+.tk-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--tk-space-sm);
+}
+
+@media (min-width: 640px) {
+	.tk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1040px) {
+	.tk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* In a grid the card stacks; the side-by-side shape belongs to a plain list. */
+.tk-grid .tk-card {
+	grid-template-columns: 1fr;
+	align-content: start;
+}
+
+.tk-section-more {
+	display: flex;
+	justify-content: flex-start;
+}
+
+/* -------------------------------------------------------------------------
+ * Topics
+ * ---------------------------------------------------------------------- */
+
+.tk-topics {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tk-space-2xs);
+	list-style: none;
+}
+
+.tk-topic {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tk-space-2xs);
+	min-height: 40px;
+	padding-inline: var(--tk-space-sm);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-surface);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+	transition: border-color var(--tk-motion-fast) var(--tk-motion-ease);
+}
+
+.tk-topic:hover { border-color: var(--tk-color-brand); }
+
+.tk-topic__count {
+	color: var(--tk-color-text-faint);
+	font-weight: var(--tk-font-weight-medium);
+}
+
+/* -------------------------------------------------------------------------
+ * Topic page
+ * ---------------------------------------------------------------------- */
+
+.tk-topic-head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+	max-width: var(--tk-layout-container-sm);
+}
+
+.tk-topic-intro {
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-sm);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-topic-intro p { margin: 0; }
