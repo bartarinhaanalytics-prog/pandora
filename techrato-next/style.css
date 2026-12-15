@@ -1,0 +1,918 @@
+/*
+Theme Name: تکراتو نکست
+Theme URI: https://techrato.com/
+Author: Techrato
+Description: قالب نسل بعدی تکراتو، ساخته‌شده بر اساس سند معماری TECHRATO 2.0. پایه‌ی توکن‌محور، راست‌چین واقعی، دسترس‌پذیر و بدون وابستگی به جاوااسکریپت برای خواندن محتوا.
+Version: 1.8.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: techrato-next
+Tags: news, rtl-language-support, translation-ready, accessibility-ready
+*/
+
+/* -------------------------------------------------------------------------
+ * Vazirmatn, served from the theme.
+ *
+ * Self-hosted on purpose: Google Fonts is unreliable from Iran, and a font
+ * that sometimes fails to arrive is worse than no webfont at all - the page
+ * would silently fall back to a different typeface for part of the audience.
+ *
+ * One variable file instead of four static ones. The design asks for 400,
+ * 500, 700 and 800; as static files that is four requests and about 204KB,
+ * against 111KB in a single request here, with every weight in between
+ * available if the design ever needs one.
+ *
+ * swap, not block or optional: the fallback shows instantly and Vazirmatn
+ * replaces it when it lands. The reader never waits on the font to read, and
+ * unlike `optional` the brand typeface always arrives in the end.
+ * ---------------------------------------------------------------------- */
+
+@font-face {
+	font-family: "Vazirmatn";
+	src: url("assets/fonts/vazirmatn.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* -------------------------------------------------------------------------
+ * Every value here comes from inc/tokens.php as a --tk-* custom property.
+ * If a rule below needs a number that is not a token, the token is missing.
+ * ---------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--tk-color-surface-sunken);
+	color: var(--tk-color-text);
+	font-family: var(--tk-font-family);
+	font-size: var(--tk-font-size-base);
+	line-height: var(--tk-font-leading-snug);
+	/* Persian text with Latin names, URLs and model numbers mixed in. */
+	unicode-bidi: plaintext;
+}
+
+h1, h2, h3, h4 {
+	margin: 0;
+	line-height: var(--tk-font-leading-tight);
+	font-weight: var(--tk-font-weight-black);
+	letter-spacing: -.01em;
+}
+
+p { margin: 0; }
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+a:hover { color: var(--tk-color-brand-strong); }
+
+img,
+svg,
+video {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button { cursor: pointer; }
+
+/* A visible focus ring is not optional; it is how a keyboard reader sees. */
+:focus-visible {
+	outline: 3px solid var(--tk-color-focus);
+	outline-offset: 2px;
+	border-radius: var(--tk-radius-xs);
+}
+
+/* Numbers, URLs and code stay left-to-right inside right-to-left prose. */
+.tk-ltr,
+code,
+kbd,
+samp,
+time[datetime] {
+	direction: ltr;
+	unicode-bidi: isolate;
+	font-family: var(--tk-font-family-mono);
+}
+
+time[datetime] { font-family: inherit; }
+
+/* -------------------------------------------------------------------------
+ * Layout primitives
+ * ---------------------------------------------------------------------- */
+
+.tk-container {
+	width: 100%;
+	max-width: var(--tk-layout-container);
+	margin-inline: auto;
+	padding-inline: var(--tk-layout-gutter);
+}
+
+@media (min-width: 720px) {
+	.tk-container { padding-inline: var(--tk-layout-gutter-wide); }
+}
+
+.tk-stack > * + * { margin-top: var(--tk-space-md); }
+
+.tk-main {
+	display: block;
+	padding-block: var(--tk-space-lg) var(--tk-space-2xl);
+}
+
+.tk-page-title { font-size: var(--tk-font-size-3xl); }
+
+/* -------------------------------------------------------------------------
+ * Skip link and screen-reader text
+ * ---------------------------------------------------------------------- */
+
+/*
+ * Hidden by clipping, never by moving off-screen. In a right-to-left document
+ * a negative `left` sits outside the viewport on the scrolling side and drags
+ * the whole page's width out with it.
+ */
+.tk-skip {
+	position: absolute;
+	top: var(--tk-space-sm);
+	inset-inline-start: var(--tk-space-sm);
+	z-index: var(--tk-z-toast);
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border-radius: var(--tk-radius-sm);
+	background: var(--tk-color-brand);
+	color: var(--tk-color-on-brand);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-skip:focus {
+	width: auto;
+	height: auto;
+	padding: var(--tk-space-2xs) var(--tk-space-sm);
+	overflow: visible;
+	clip-path: none;
+}
+
+.tk-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+ * Header
+ * ---------------------------------------------------------------------- */
+
+.tk-header {
+	background: var(--tk-color-surface);
+	border-bottom: 1px solid var(--tk-color-border);
+}
+
+.tk-header__inner {
+	min-height: 64px;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--tk-space-sm);
+}
+
+.tk-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tk-space-2xs);
+	font-size: var(--tk-font-size-lg);
+	font-weight: var(--tk-font-weight-black);
+}
+
+.tk-brand__mark {
+	width: 34px;
+	height: 34px;
+	display: grid;
+	place-items: center;
+	border-radius: var(--tk-radius-sm);
+	background: var(--tk-color-brand);
+	color: var(--tk-color-on-brand);
+}
+
+.tk-nav { min-width: 0; }
+
+.tk-nav__list {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--tk-space-sm);
+	list-style: none;
+	font-size: var(--tk-font-size-sm);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+/* -------------------------------------------------------------------------
+ * Search
+ * ---------------------------------------------------------------------- */
+
+.tk-search {
+	display: flex;
+	align-items: center;
+	gap: var(--tk-space-3xs);
+	margin-inline-start: auto;
+}
+
+.tk-search__field {
+	min-width: 0;
+	width: min(260px, 48vw);
+	min-height: 40px;
+	padding-inline: var(--tk-space-xs);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-surface);
+	font-size: var(--tk-font-size-xs);
+}
+
+.tk-search__submit {
+	flex: 0 0 auto;
+	min-height: 40px;
+	padding-inline: var(--tk-space-sm);
+	border: 0;
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-brand);
+	color: var(--tk-color-on-brand);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+/* -------------------------------------------------------------------------
+ * Cards
+ * ---------------------------------------------------------------------- */
+
+.tk-list {
+	display: grid;
+	gap: var(--tk-space-sm);
+}
+
+.tk-card {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--tk-space-xs);
+	padding: var(--tk-space-xs);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-surface);
+}
+
+@media (min-width: 560px) {
+	.tk-card { grid-template-columns: 190px minmax(0, 1fr); }
+}
+
+.tk-card__media {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--tk-radius-md);
+	background: var(--tk-color-skeleton);
+	aspect-ratio: 16 / 9;
+}
+
+.tk-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.tk-card__body {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-3xs);
+}
+
+.tk-card__title { font-size: var(--tk-font-size-md); }
+
+.tk-card__excerpt {
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-eyebrow {
+	color: var(--tk-color-brand-strong);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--tk-space-2xs);
+	color: var(--tk-color-text-faint);
+	font-size: var(--tk-font-size-xs);
+}
+
+.tk-meta__dot {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--tk-color-brand);
+}
+
+/* -------------------------------------------------------------------------
+ * Buttons, notices, empty states
+ * ---------------------------------------------------------------------- */
+
+.tk-button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tk-space-3xs);
+	min-height: 44px;
+	padding-inline: var(--tk-space-md);
+	border: 0;
+	border-radius: var(--tk-radius-sm);
+	background: var(--tk-color-brand);
+	color: var(--tk-color-on-brand);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+	transition: transform var(--tk-motion-fast) var(--tk-motion-ease);
+}
+
+.tk-button:hover {
+	color: var(--tk-color-on-brand);
+	transform: translateY(-1px);
+}
+
+.tk-empty,
+.tk-notice {
+	padding: var(--tk-space-md);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-surface);
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-xs);
+}
+
+/* -------------------------------------------------------------------------
+ * Loading placeholders
+ * ---------------------------------------------------------------------- */
+
+.tk-skeleton {
+	border-radius: var(--tk-radius-sm);
+	background-color: var(--tk-color-skeleton);
+	background-image: linear-gradient(
+		90deg,
+		var(--tk-color-skeleton) 0%,
+		var(--tk-color-skeleton-sheen) 45%,
+		var(--tk-color-skeleton) 90%
+	);
+	background-size: 300% 100%;
+	animation: tk-shimmer 1.25s ease-in-out infinite;
+}
+
+@keyframes tk-shimmer {
+	from { background-position: 100% 0; }
+	to   { background-position: -100% 0; }
+}
+
+/* -------------------------------------------------------------------------
+ * Pagination
+ * ---------------------------------------------------------------------- */
+
+.pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tk-space-2xs);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.pagination .page-numbers {
+	min-width: 40px;
+	min-height: 40px;
+	padding-inline: var(--tk-space-2xs);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-sm);
+	background: var(--tk-color-surface);
+}
+
+.pagination .page-numbers.current {
+	border-color: transparent;
+	background: var(--tk-color-brand);
+	color: var(--tk-color-on-brand);
+}
+
+/* -------------------------------------------------------------------------
+ * Footer
+ * ---------------------------------------------------------------------- */
+
+.tk-footer {
+	padding-block: var(--tk-space-xl);
+	background: var(--tk-color-surface-invert);
+	color: var(--tk-color-on-invert);
+}
+
+.tk-footer__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-sm);
+}
+
+.tk-footer__list {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tk-space-sm);
+	list-style: none;
+	font-size: var(--tk-font-size-xs);
+}
+
+.tk-footer__note {
+	color: var(--tk-color-text-faint);
+	font-size: var(--tk-font-size-xs);
+}
+
+/* -------------------------------------------------------------------------
+ * Motion preferences
+ * ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: .001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .001ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* The stand-in picture is decorative; it should not glow on a dark page. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .tk-thumb--empty { opacity: .16; }
+}
+
+:root[data-theme="dark"] .tk-thumb--empty { opacity: .16; }
+
+/* -------------------------------------------------------------------------
+ * Content type badge
+ * ---------------------------------------------------------------------- */
+
+.tk-card__tags {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--tk-space-2xs);
+}
+
+.tk-type {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px var(--tk-space-2xs);
+	border: 1px solid var(--tk-color-border-strong);
+	border-radius: var(--tk-radius-pill);
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+/* The three types a reader must not mistake for a plain report. */
+.tk-type--insight,
+.tk-type--fact-check,
+.tk-type--review {
+	border-color: transparent;
+	background: var(--tk-color-brand-soft);
+	color: var(--tk-color-brand-strong);
+}
+
+/* -------------------------------------------------------------------------
+ * Author identity
+ * ---------------------------------------------------------------------- */
+
+.tk-author {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr);
+	gap: var(--tk-space-sm);
+	align-items: start;
+	padding: var(--tk-space-md);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-xl);
+	background: var(--tk-color-surface);
+}
+
+@media (min-width: 560px) {
+	.tk-author {
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: var(--tk-space-md);
+	}
+}
+
+.tk-author__avatar {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: var(--tk-radius-lg);
+	object-fit: cover;
+	background: var(--tk-color-skeleton);
+}
+
+.tk-author__body {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+}
+
+.tk-author__name { font-size: var(--tk-font-size-2xl); }
+
+.tk-author__role {
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-sm);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-author__bio {
+	max-width: var(--tk-layout-container-sm);
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-author__expertise {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tk-space-3xs);
+	list-style: none;
+}
+
+.tk-author__expertise li {
+	padding: 2px var(--tk-space-2xs);
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-brand-soft);
+	color: var(--tk-color-brand-strong);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-author__panel {
+	padding: var(--tk-space-md);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-surface);
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-author__panel-title {
+	margin-bottom: var(--tk-space-2xs);
+	color: var(--tk-color-text);
+	font-size: var(--tk-font-size-md);
+}
+
+.tk-section-title { font-size: var(--tk-font-size-xl); }
+
+.tk-byline {
+	color: inherit;
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-byline--org { font-weight: var(--tk-font-weight-medium); }
+
+/* -------------------------------------------------------------------------
+ * Article
+ * ---------------------------------------------------------------------- */
+
+.tk-article {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-md);
+}
+
+.tk-article__head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+	max-width: var(--tk-layout-container-sm);
+}
+
+.tk-article__title { font-size: var(--tk-font-size-3xl); }
+
+.tk-article__media {
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--tk-radius-xl);
+	background: var(--tk-color-skeleton);
+}
+
+.tk-article__media img {
+	width: 100%;
+	height: auto;
+}
+
+.tk-article__body {
+	max-width: var(--tk-layout-container-sm);
+	font-size: var(--tk-font-size-md);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-article__body > * + * { margin-top: var(--tk-space-sm); }
+
+.tk-article__body h2 {
+	margin-top: var(--tk-space-lg);
+	font-size: var(--tk-font-size-xl);
+}
+
+.tk-article__body h3 {
+	margin-top: var(--tk-space-md);
+	font-size: var(--tk-font-size-lg);
+}
+
+/* -------------------------------------------------------------------------
+ * Retraction, sources and corrections
+ * ---------------------------------------------------------------------- */
+
+.tk-retracted {
+	padding: var(--tk-space-sm) var(--tk-space-md);
+	border: 1px solid var(--tk-color-danger);
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-surface);
+	color: var(--tk-color-danger);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-retracted strong {
+	display: block;
+	margin-bottom: var(--tk-space-3xs);
+	font-size: var(--tk-font-size-sm);
+}
+
+.tk-retracted p { color: var(--tk-color-text); }
+
+.tk-sources,
+.tk-corrections {
+	max-width: var(--tk-layout-container-sm);
+	padding: var(--tk-space-md);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-surface);
+}
+
+.tk-sources__title,
+.tk-corrections__title {
+	margin-bottom: var(--tk-space-2xs);
+	font-size: var(--tk-font-size-md);
+}
+
+.tk-sources__list,
+.tk-corrections__list {
+	margin: 0;
+	padding-inline-start: var(--tk-space-sm);
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+	font-size: var(--tk-font-size-xs);
+	line-height: var(--tk-font-leading-snug);
+}
+
+.tk-source__title {
+	font-weight: var(--tk-font-weight-bold);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.tk-source__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--tk-space-3xs) var(--tk-space-2xs);
+	margin-top: 2px;
+	color: var(--tk-color-text-faint);
+	font-size: var(--tk-font-size-xs);
+}
+
+.tk-source__confidence {
+	padding: 1px var(--tk-space-3xs);
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-surface-sunken);
+	color: var(--tk-color-text-muted);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-source__confidence--confirmed {
+	background: var(--tk-color-brand-soft);
+	color: var(--tk-color-brand-strong);
+}
+
+.tk-source__confidence--claim {
+	background: var(--tk-color-surface-sunken);
+	color: var(--tk-color-warning);
+}
+
+.tk-correction__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--tk-space-2xs);
+	color: var(--tk-color-text-faint);
+}
+
+.tk-correction__kind {
+	color: var(--tk-color-text);
+	font-weight: var(--tk-font-weight-bold);
+}
+
+.tk-correction--retraction .tk-correction__kind { color: var(--tk-color-danger); }
+
+.tk-correction__note {
+	margin-top: 2px;
+	color: var(--tk-color-text-muted);
+	line-height: var(--tk-font-leading-body);
+}
+
+/* -------------------------------------------------------------------------
+ * Home: lead story
+ * ---------------------------------------------------------------------- */
+
+.tk-hero {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--tk-space-sm);
+	padding: var(--tk-space-sm);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-xl);
+	background: var(--tk-color-surface);
+}
+
+@media (min-width: 860px) {
+	.tk-hero {
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: var(--tk-space-md);
+		padding: var(--tk-space-md);
+		align-items: center;
+	}
+}
+
+.tk-hero__media {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--tk-radius-lg);
+	background: var(--tk-color-skeleton);
+	aspect-ratio: 16 / 9;
+}
+
+.tk-hero__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.tk-hero__body {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+}
+
+.tk-hero__title {
+	font-size: var(--tk-font-size-2xl);
+	line-height: var(--tk-font-leading-tight);
+}
+
+.tk-hero__excerpt {
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-sm);
+	line-height: var(--tk-font-leading-body);
+}
+
+/* -------------------------------------------------------------------------
+ * Sections and the card grid
+ * ---------------------------------------------------------------------- */
+
+.tk-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-sm);
+}
+
+.tk-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--tk-space-sm);
+}
+
+@media (min-width: 640px) {
+	.tk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1040px) {
+	.tk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* In a grid the card stacks; the side-by-side shape belongs to a plain list. */
+.tk-grid .tk-card {
+	grid-template-columns: 1fr;
+	align-content: start;
+}
+
+.tk-section-more {
+	display: flex;
+	justify-content: flex-start;
+}
+
+/* -------------------------------------------------------------------------
+ * Topics
+ * ---------------------------------------------------------------------- */
+
+.tk-topics {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tk-space-2xs);
+	list-style: none;
+}
+
+.tk-topic {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tk-space-2xs);
+	min-height: 40px;
+	padding-inline: var(--tk-space-sm);
+	border: 1px solid var(--tk-color-border);
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-surface);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+	transition: border-color var(--tk-motion-fast) var(--tk-motion-ease);
+}
+
+.tk-topic:hover { border-color: var(--tk-color-brand); }
+
+.tk-topic__count {
+	color: var(--tk-color-text-faint);
+	font-weight: var(--tk-font-weight-medium);
+}
+
+/* -------------------------------------------------------------------------
+ * Topic page
+ * ---------------------------------------------------------------------- */
+
+.tk-topic-head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tk-space-2xs);
+	max-width: var(--tk-layout-container-sm);
+}
+
+.tk-topic-intro {
+	color: var(--tk-color-text-muted);
+	font-size: var(--tk-font-size-sm);
+	line-height: var(--tk-font-leading-body);
+}
+
+.tk-topic-intro p { margin: 0; }
+
+/* نشان نسخه، فقط در پیش‌نمایش */
+.tk-footer__build {
+	align-self: flex-start;
+	padding: 2px var(--tk-space-2xs);
+	border-radius: var(--tk-radius-pill);
+	background: var(--tk-color-brand-soft);
+	color: var(--tk-color-brand);
+	font-size: var(--tk-font-size-xs);
+	font-weight: var(--tk-font-weight-bold);
+}
