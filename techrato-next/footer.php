@@ -33,6 +33,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 		}
 		?>
 
+		<?php if ( defined( 'TK_NEXT_PREVIEWING' ) ) : ?>
+			<?php /* Only in the preview, and only so the reader can tell at a glance
+			         whether the build they are looking at is the one they just
+			         uploaded, or a page the cache kept. */ ?>
+			<p class="tk-footer__build">
+				<?php
+				printf(
+					/* translators: %s: theme version */
+					esc_html__( 'پیش‌نمایش تکراتو نکست — نسخه %s', 'techrato-next' ),
+					esc_html( TECHRATO_NEXT_VERSION )
+				);
+				?>
+			</p>
+		<?php endif; ?>
+
 		<p class="tk-footer__note">
 			<?php
 			printf(

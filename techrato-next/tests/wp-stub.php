@@ -104,6 +104,10 @@ function date_i18n( $f ) { return date( $f ); }
 require_once get_template_directory() . '/inc/tokens.php';
 require_once get_template_directory() . '/inc/template-tags.php';
 define( 'TECHRATO_NEXT_URI', 'assets-root' );
+if ( getenv( 'TK_PREVIEW' ) ) { define( 'TK_NEXT_PREVIEWING', true ); }
+if ( preg_match( '/^Version:\s*(\S+)/m', file_get_contents( get_template_directory() . '/style.css' ), $m ) ) {
+	define( 'TECHRATO_NEXT_VERSION', $m[1] );
+}
 
 /* Content types, for the badge on a card. */
 $TYPES = array( 1 => 'insight', 2 => 'news', 3 => 'review', 4 => 'guide', 5 => 'fact-check', 6 => 'news' );

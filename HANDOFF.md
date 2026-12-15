@@ -144,13 +144,39 @@ php -n tests/test-schema.php         # ۲۶ آزمون: گراف مقاله و c
 php -n tests/test-admin-bridge.php   # ۱۸ آزمون: بارگذاری فیلدها در پیشخوان
 
 cd tests
-php -n build-next.php && php -n build-author.php && php -n build-single.php
-node gate.mjs    # سه صفحه × چهار عرض: سرریز افقی، فونت ≥۱۲، landmark، skip link
+php -n build-next.php && php -n build-author.php && php -n build-single.php \
+  && php -n build-front.php && php -n build-topic.php
+node gate.mjs    # پنج صفحه × چهار عرض: سرریز افقی، فونت ≥۱۲، landmark، skip link
 ```
 
 `tests/wp-stub.php` یک وردپرس شبیه‌سازی‌شده است. **موقع افزودن ماژول تازه به آن مواظب تعریف تکراری توابع باشید** — دو بار همین باعث fatal error شد.
 
 ⚠️ **هر بار که کد را عوض کردید، صفحه‌های آزمایشی را از نو بسازید.** یک بار تست سبز شد چون روی رندر قدیمی اجرا شده بود و یک باگ واقعی را رد کرد.
+
+---
+
+## ۴.۵. نسخه‌گذاری و ساخت زیپ
+
+نسخه در دو جا نوشته می‌شود و **هر دو باید با هم عوض شوند**:
+
+- سرآیند `Version:` در `techrato-next/style.css`
+- ثابت `TECHRATO_NEXT_VERSION` در `techrato-next/functions.php`
+
+بعدش:
+
+```bash
+cd /home/user/pandora
+./package.sh
+```
+
+`package.sh` نسخه را از خود فایل‌ها می‌خواند، زیپ‌های نسخه‌دار قدیمی را پاک می‌کند و این دو را می‌سازد:
+
+- `techrato-next-<نسخه>.zip`
+- `techrato-next-preview-<نسخه افزونه>.zip`
+
+زیپ بی‌نسخه دیگر ساخته نمی‌شود؛ نام فایل خودش نسخه را نشان می‌دهد و کاربر می‌فهمد کدام را آپلود کرده.
+
+پایین صفحه‌های `/next` هم نسخه چاپ می‌شود (`.tk-footer__build` در `footer.php`) تا بشود فهمید آپلود واقعاً اعمال شده یا کش قدیمی دیده می‌شود. این برچسب پشت `defined( 'TK_NEXT_PREVIEWING' )` است، پس روی سایت زنده هرگز دیده نمی‌شود — `tests/build-front.php` با `TK_PREVIEW=1` همین را می‌سنجد.
 
 ---
 
